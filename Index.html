@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swapnil Vijay Pandit — Developer & Entrepreneur, Pune</title>
+<meta name="description" content="Android developer, web builder & entrepreneur from Pune. Creator of Maha-e-seva (10K+ downloads), Chavdar Chaha tea brand, MahaYojana portal & more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ROOT & RESET
+   ========================================================= */
+:root {
+  --bg:        #080C10;
+  --bg2:       #0D1117;
+  --bg3:       #111820;
+  --surface:   #161D26;
+  --border:    rgba(255,255,255,0.07);
+  --text:      #E8EDF2;
+  --muted:     #6B7A8D;
+  --accent:    #F0A500;   /* saffron-gold */
+  --accent2:   #E05A20;   /* burnt orange */
+  --accent3:   #1A7F4E;   /* Maharashtra green */
+  --blue:      #2979FF;
+  --font-hero: 'Bebas Neue', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-dev:  'Noto Sans Devanagari', sans-serif;
+  --r: 6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--accent);color:#000}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* ── CUSTOM CURSOR ── */
+#cur,#cur-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:opacity .3s}
+#cur{width:8px;height:8px;background:var(--accent)}
+#cur-ring{width:32px;height:32px;border:1px solid rgba(240,165,0,.5);transition:width .2s,height .2s,transform .12s ease-out}
+body.hovering #cur{width:14px;height:14px;background:var(--accent2)}
+body.hovering #cur-ring{width:48px;height:48px}
+
+/* ── GRAIN OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;mix-blend-mode:overlay}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(8,12,16,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--font-hero);font-size:1.5rem;letter-spacing:.12em;color:var(--text)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-hire{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1.4rem;background:var(--accent);color:#000;border-radius:2px;transition:background .2s,transform .2s}
+.nav-hire:hover{background:var(--accent2);color:#fff;transform:translateY(-1px)}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+#hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 4.5rem;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:52px 52px}
+.hero-glow{position:absolute;top:10%;right:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(240,165,0,.12) 0%,transparent 65%);animation:pulse 8s ease-in-out infinite}
+.hero-glow2{position:absolute;bottom:-5%;left:-8%;width:450px;height:450px;border-radius:50%;background:radial-gradient(ellipse,rgba(26,127,78,.1) 0%,transparent 65%);animation:pulse 10s ease-in-out 2s infinite}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.hero-eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;display:flex;align-items:center;gap:10px;animation:fadeUp .7s ease both}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
+h1.hero-title{font-family:var(--font-hero);font-size:clamp(5rem,13vw,11rem);line-height:.88;letter-spacing:.03em;color:var(--text);margin-bottom:2rem;animation:fadeUp .7s ease .1s both}
+h1.hero-title .orange{color:var(--accent)}
+h1.hero-title .green{color:var(--accent3)}
+.hero-desc{max-width:500px;font-size:1rem;font-weight:300;line-height:1.85;color:var(--muted);margin-bottom:2.5rem;animation:fadeUp .7s ease .2s both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s ease .3s both}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:.8rem 1.8rem;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:all .2s}
+.btn-gold{background:var(--accent);color:#000}
+.btn-gold:hover{background:var(--accent2);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{position:absolute;right:3rem;bottom:4.5rem;display:flex;flex-direction:column;gap:2.5rem;animation:fadeUp .7s ease .4s both}
+.hstat .n{font-family:var(--font-hero);font-size:2.4rem;letter-spacing:.04em;color:var(--text);line-height:1}
+.hstat .n .a{color:var(--accent)}
+.hstat .l{font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.hero-line{position:absolute;bottom:0;left:3rem;width:1px;height:70px;background:linear-gradient(to bottom,var(--border),transparent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* =========================================================
+   SECTION COMMONS
+   ========================================================= */
+section{padding:6rem 3rem;position:relative}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:'';flex:0 0 36px;height:1px;background:var(--accent);opacity:.6}
+.sec-title{font-family:var(--font-hero);font-size:clamp(2.8rem,6vw,5.5rem);line-height:.9;letter-spacing:.04em;color:var(--text);margin-bottom:1rem}
+.sec-title .a{color:var(--accent)}
+.sec-title .g{color:var(--accent3)}
+.divider{width:100%;height:1px;background:var(--border);margin:0}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+#about{background:var(--bg2)}
+.about-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start;margin-top:4rem}
+.about-left{}
+.avatar-box{position:relative;width:100%;aspect-ratio:3/4;background:var(--bg3);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.avatar-initials{font-family:var(--font-hero);font-size:7rem;letter-spacing:.05em;color:rgba(240,165,0,.12);user-select:none}
+.avatar-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar-tag{position:absolute;bottom:-1px;left:-1px;right:-1px;padding:.75rem 1rem;background:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#000;text-align:center}
+.accent-corner{position:absolute;width:36px;height:36px;border-color:var(--accent);border-style:solid}
+.ac-tl{top:-8px;left:-8px;border-width:2px 0 0 2px}
+.ac-br{bottom:-8px;right:-8px;border-width:0 2px 2px 0}
+.about-right{}
+.about-lead{font-size:1.15rem;font-weight:300;line-height:1.9;color:var(--text);margin-bottom:1.5rem}
+.about-lead strong{color:var(--accent);font-weight:600}
+.about-body{font-size:.92rem;font-weight:300;line-height:1.9;color:var(--muted);margin-bottom:1.25rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+.about-item{border-left:2px solid rgba(240,165,0,.3);padding:.75rem 1rem;background:var(--surface)}
+.about-item strong{display:block;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.about-item span{font-size:.87rem;color:var(--muted);font-weight:300}
+.skills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.skill{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid var(--border);color:var(--muted);border-radius:2px;transition:all .2s}
+.skill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+#projects{background:var(--bg)}
+.projects-intro{max-width:550px;font-size:.95rem;font-weight:300;line-height:1.8;color:var(--muted);margin-top:.75rem}
+.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem;margin-top:3.5rem}
+/* featured cards span more columns */
+.pc{background:var(--surface);border:1px solid var(--border);overflow:hidden;position:relative;transition:transform .35s cubic-bezier(.23,1,.32,1),border-color .3s,box-shadow .35s}
+.pc:hover{transform:translateY(-6px);border-color:rgba(240,165,0,.3);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.pc-featured{grid-column:span 7}
+.pc-half{grid-column:span 5}
+.pc-third{grid-column:span 4}
+.pc-wide{grid-column:span 8}
+.pc-vis{overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.pc-featured .pc-vis{height:280px}
+.pc-half .pc-vis{height:200px}
+.pc-third .pc-vis,.pc-wide .pc-vis{height:180px}
+.pv-chai{background:linear-gradient(135deg,#2a0a00,#7a2500)}
+.pv-gov{background:linear-gradient(135deg,#0a1a3a,#0f3460)}
+.pv-food{background:linear-gradient(135deg,#0a2212,#1a5c2a)}
+.pv-hotel{background:linear-gradient(135deg,#1a0a2e,#4a1a6a)}
+.pv-smart{background:linear-gradient(135deg,#001a2e,#003d5c)}
+.pv-royal{background:linear-gradient(135deg,#2a0a0a,#6a0f0f)}
+.pv-mens{background:linear-gradient(135deg,#0a0a1a,#1a1a4a)}
+.pv-quora{background:linear-gradient(135deg,#1a0a00,#4a1500)}
+.pc-vis-icon{font-size:4.5rem;opacity:.25;transition:transform .4s,opacity .4s}
+.pc:hover .pc-vis-icon{transform:scale(1.15);opacity:.45}
+.pc-body{padding:1.4rem}
+.pc-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem}
+.pc-tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .6rem;border-radius:2px}
+.tag-live{background:rgba(26,127,78,.25);color:#4eca8b;border:1px solid rgba(78,202,139,.25)}
+.tag-app{background:rgba(41,121,255,.2);color:#6fa3ff;border:1px solid rgba(111,163,255,.25)}
+.tag-web{background:rgba(240,165,0,.18);color:#f0c060;border:1px solid rgba(240,192,96,.25)}
+.tag-flutter{background:rgba(0,188,212,.18);color:#4dd8e8;border:1px solid rgba(77,216,232,.25)}
+.tag-python{background:rgba(55,118,171,.2);color:#79b8e8;border:1px solid rgba(121,184,232,.25)}
+.tag-brand{background:rgba(224,90,32,.2);color:#f09060;border:1px solid rgba(240,144,96,.25)}
+.pc-name{font-family:var(--font-hero);font-size:1.4rem;letter-spacing:.05em;color:var(--text);margin-bottom:.5rem}
+.pc-desc{font-size:.84rem;font-weight:300;line-height:1.75;color:var(--muted);margin-bottom:1.1rem}
+.pc-stats{display:flex;gap:1.5rem;margin-bottom:1.1rem}
+.pcs-n{font-family:var(--font-hero);font-size:1.3rem;letter-spacing:.05em;color:var(--text)}
+.pcs-n span{color:var(--accent)}
+.pcs-l{font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:.9rem;border-top:1px solid var(--border)}
+.pc-tech{font-size:.68rem;color:var(--muted);letter-spacing:.05em}
+.pc-link{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:5px;transition:gap .2s}
+.pc-link:hover{gap:9px}
+
+/* =========================================================
+   APP SPOTLIGHT
+   ========================================================= */
+#app-section{background:var(--bg2)}
+.app-wrap{display:grid;grid-template-columns:auto 1fr;gap:5rem;align-items:center;margin-top:4rem}
+.phones{display:flex;gap:1.5rem;align-items:flex-end}
+.phone{border-radius:28px;background:#0d1520;border:5px solid #1a2535;box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.04);overflow:hidden;flex-shrink:0;animation:phoneFloat 5s ease-in-out infinite}
+.phone:nth-child(2){animation-delay:.8s}
+.phone-inner{padding:8px 5px}
+.phone-screen{border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:1.5rem .75rem}
+.phone.big{width:180px}
+.phone.big .phone-screen{min-height:340px;background:linear-gradient(160deg,#0d1f4a,#0a3060)}
+.phone.sm{width:150px}
+.phone.sm .phone-screen{min-height:280px;background:linear-gradient(160deg,#0d2a1a,#0a4020)}
+.p-icon{font-size:2.5rem}
+.p-appname{font-family:var(--font-hero);font-size:.95rem;letter-spacing:.08em;color:#fff;text-align:center}
+.p-sub{font-size:.58rem;color:rgba(255,255,255,.5);text-align:center;letter-spacing:.1em}
+.p-dots{display:flex;gap:4px;margin-top:.5rem}
+.p-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25)}
+.p-dot.on{background:#fff}
+.app-info .sec-title{margin-bottom:1rem}
+.app-info p{font-size:.95rem;font-weight:300;line-height:1.85;color:var(--muted);margin-bottom:1.5rem}
+.app-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.am{background:var(--surface);border:1px solid var(--border);padding:1.1rem;text-align:center;border-radius:var(--r)}
+.am .n{font-family:var(--font-hero);font-size:1.6rem;letter-spacing:.05em;color:var(--text)}
+.am .n .a{color:var(--accent)}
+.am .l{font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.app-pills{display:flex;gap:.75rem;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:.5rem 1rem;border:1px solid var(--border);font-size:.75rem;font-weight:500;color:var(--muted);border-radius:2px;transition:all .2s}
+.pill:hover,.pill.a{border-color:var(--accent);color:var(--accent)}
+
+/* =========================================================
+   VENTURES
+   ========================================================= */
+#ventures{background:var(--bg3)}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem}
+.vc{background:var(--surface);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.vc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.vc:hover{transform:translateY(-5px);border-color:rgba(240,165,0,.25)}
+.vc:hover::after{transform:scaleX(1)}
+.vc-icon{font-size:2.4rem;margin-bottom:1.25rem;filter:drop-shadow(0 2px 12px rgba(240,165,0,.3))}
+.vc-role{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.vc-name{font-family:var(--font-hero);font-size:1.25rem;letter-spacing:.05em;color:var(--text);margin-bottom:.65rem}
+.vc-desc{font-size:.83rem;font-weight:300;line-height:1.75;color:var(--muted)}
+
+/* =========================================================
+   TIMELINE
+   ========================================================= */
+#timeline{background:var(--bg)}
+.tl-wrap{max-width:700px;margin-top:4rem;position:relative}
+.tl-wrap::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-item{padding:0 0 3rem 2.5rem;position:relative}
+.tl-item::before{content:'';position:absolute;left:-4px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(240,165,0,.2),0 0 12px rgba(240,165,0,.4)}
+.tl-year{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.tl-title{font-family:var(--font-hero);font-size:1.15rem;letter-spacing:.05em;color:var(--text);margin-bottom:.4rem}
+.tl-desc{font-size:.87rem;font-weight:300;line-height:1.8;color:var(--muted)}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+#contact{background:var(--bg2)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:4rem;align-items:start}
+.contact-big{font-family:var(--font-hero);font-size:clamp(3rem,7vw,6rem);line-height:.9;letter-spacing:.04em;color:var(--text);margin-bottom:1.5rem}
+.contact-big .a{color:var(--accent)}
+.contact-sub{font-size:.95rem;font-weight:300;line-height:1.85;color:var(--muted);margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:.75rem}
+.cl{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--border);transition:all .2s;border-radius:var(--r)}
+.cl:hover{border-color:var(--accent);background:rgba(240,165,0,.06);transform:translateX(4px)}
+.cl-l{display:flex;align-items:center;gap:.85rem;font-size:.88rem;font-weight:500;color:var(--text)}
+.cl-icon{font-size:1.1rem;width:22px;text-align:center}
+.cl-arr{color:var(--muted);transition:color .2s}
+.cl:hover .cl-arr{color:var(--accent)}
+.contact-info{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.ci{padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
+.ci-label{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.ci-val{font-size:.9rem;color:var(--text);font-weight:400;line-height:1.5}
+.wa-btn{display:inline-flex;align-items:center;gap:.65rem;padding:1rem 2rem;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;margin-top:1.5rem;transition:all .2s}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.35)}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer{background:#04080c;padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+.fc{font-size:.75rem;color:var(--muted);letter-spacing:.05em}
+.fc span{color:var(--accent)}
+.flinks{display:flex;gap:1.5rem}
+.flinks a{font-size:.7rem;color:var(--muted);letter-spacing:.06em;transition:color .2s}
+.flinks a:hover{color:var(--accent)}
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.18s}.rd3{transition-delay:.26s}.rd4{transition-delay:.34s}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-hire{display:none}
+  section{padding:4rem 1.5rem}
+  #hero{padding:0 1.5rem 4rem}
+  .hero-stats{display:none}
+  .about-wrap,.app-wrap,.contact-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .phones{justify-content:center}
+  .pgrid .pc-featured,.pgrid .pc-half,.pgrid .pc-third,.pgrid .pc-wide{grid-column:span 12}
+  .vgrid{grid-template-columns:1fr}
+  .app-metrics{grid-template-columns:repeat(2,1fr)}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav id="nav">
+  <a class="logo" href="#">SVP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#app-section">Apps</a></li>
+    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-hire" href="mailto:erswapnil16@gmail.com">Hire Me</a>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-eyebrow">Developer · Entrepreneur · Pune, Maharashtra</div>
+  <h1 class="hero-title">
+    SWAPNIL<br>
+    <span class="orange">VIJAY</span><br>
+    <span class="green">PANDIT</span>
+  </h1>
+  <p class="hero-desc">
+    Android developer, full-stack web builder & digital entrepreneur from Wagholi, Pune.
+    I ship government civic tools, food-tech apps, e-commerce brands & AI-powered platforms — products used by real people across India.
+  </p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-gold">↓ View My Work</a>
+    <a href="#contact" class="btn btn-ghost">Get In Touch →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hstat"><div class="n">10<span class="a">K+</span></div><div class="l">App Downloads</div></div>
+    <div class="hstat"><div class="n">4.<span class="a">3★</span></div><div class="l">Play Store Rating</div></div>
+    <div class="hstat"><div class="n">11<span class="a">+</span></div><div class="l">GitHub Repos</div></div>
+    <div class="hstat"><div class="n">6<span class="a">+</span></div><div class="l">Years Building</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+<section id="about">
+  <div class="eyebrow reveal">Who I Am</div>
+  <h2 class="sec-title reveal">BUILDER.<br><span class="a">CREATOR.</span><br><span class="g">ENTREPRENEUR.</span></h2>
+
+  <div class="about-wrap">
+    <div class="about-left reveal rd1">
+      <div style="position:relative;display:inline-block;width:100%">
+        <div class="accent-corner ac-tl"></div>
+        <div class="avatar-box">
+          <div class="avatar-initials">SVP</div>
+          <!-- Use your real photo: <img src="your-photo.jpg" alt="Swapnil Pandit"> -->
+          <div class="avatar-tag">MD & CEO — Chavdar Chaha</div>
+        </div>
+        <div class="accent-corner ac-br"></div>
+      </div>
+    </div>
+
+    <div class="about-right reveal rd2">
+      <p class="about-lead">
+        I'm <strong>Swapnil Vijay Pandit</strong> — a self-taught developer and entrepreneur from Wagholi, Pune. I build real digital products that solve real problems for real Indians.
+      </p>
+      <p class="about-body">
+        From my first Android app <em>Maha-e-seva</em> — which now has 10,000+ downloads helping Maharashtra citizens navigate government services — to founding <em>Chavdar Chaha</em>, a premium tea premix brand on Amazon India & Meesho, I live by one principle: ship it, learn from it, improve it.
+      </p>
+      <p class="about-body">
+        I've built web portals for local businesses, food-tech comparison apps in Flutter+FastAPI, government info platforms in English & Marathi, and am actively growing content channels on Pinterest and Quora. Every project starts with a genuine problem and ends with a working solution.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-item"><strong>Location</strong><span>Wagholi, Pune — 412207, MH</span></div>
+        <div class="about-item"><strong>Email</strong><span>erswapnil16@gmail.com</span></div>
+        <div class="about-item"><strong>WhatsApp</strong><span>+91 80805 86528</span></div>
+        <div class="about-item"><strong>Dev Email</strong><span>appdeveloperswapnil16@gmail.com</span></div>
+        <div class="about-item"><strong>GitHub</strong><span>github.com/swapnil1620</span></div>
+        <div class="about-item"><strong>Play Store</strong><span>Swapnil Vijay Pandit</span></div>
+      </div>
+
+      <div class="skills">
+        <span class="skill">Android Dev</span><span class="skill">Java / Kotlin</span>
+        <span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span>
+        <span class="skill">Python</span><span class="skill">FastAPI</span><span class="skill">Flutter</span>
+        <span class="skill">WebView Apps</span><span class="skill">GitHub Pages</span>
+        <span class="skill">UI / UX Design</span><span class="skill">E-Commerce</span>
+        <span class="skill">Affiliate Marketing</span><span class="skill">Pinterest SEO</span>
+        <span class="skill">Quora Content</span><span class="skill">Brand Building</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ PROJECTS ═══════════════════════════════ -->
+<section id="projects">
+  <div class="eyebrow reveal">Portfolio</div>
+  <h2 class="sec-title reveal">PROJECTS &amp;<br><span class="a">LIVE WORK</span></h2>
+  <p class="projects-intro reveal">11 public repositories on GitHub. Real products live in the wild — government portals, tea brands, food apps, hospitality sites, fashion retail.</p>
+
+  <div class="pgrid">
+
+    <!-- FEATURED: Chavdar Chaha -->
+    <div class="pc pc-featured reveal rd1">
+      <div class="pc-vis pv-chai" style="height:260px">
+        <div class="pc-vis-icon" style="font-size:6rem;opacity:.3">☕</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">
+          <span class="pc-tag tag-live">Live</span>
+          <span class="pc-tag tag-web">E-Commerce</span>
+          <span class="pc-tag tag-brand">Brand</span>
+        </div>
+        <div class="pc-name">CHAVDAR CHAHA — चवदार चहा</div>
+        <div class="pc-stats">
+          <div><div class="pcs-n">4<span>+</span></div><div class="pcs-l">Variants</div></div>
+          <div><div class="pcs-n">₹350<span>/kg</span></div><div class="pcs-l">Starting Price</div></div>
+          <div><div class="pcs-n">2<span>+</span></div><div class="pcs-l">Platforms</div></div>
+        </div>
+        <div class="pc-desc">Founder & MD of Chavdar Chaha — a premium Amruttulya Masala Tea Premix brand from Pune. Built the complete e-commerce website with cart, WhatsApp ordering & live products. Available on Amazon India (ASIN: B0GSRBX8B3) & Meesho. FSSAI certified (Lic: 21526035022884), manufactured by AMPIROOT FOODS PVT LTD.</div>
+        <div class="pc-foot">
+          <span class="pc-tech">HTML · CSS · JS · GitHub Pages</span>
+          <a href="https://swapnil1620.github.io/chavdar-chaha/" target="_blank" class="pc-link">Live Site ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MahaYojana -->
+    <div class="pc pc-half reveal rd2">
+      <div class="pc-vis pv-gov">
+        <div class="pc-vis-icon">🏛️</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">
+          <span class="pc-tag tag-live">Live</span>
+          <span class="pc-tag tag-web">Web Portal</span>
+          <span class="pc-tag tag-app">Android App</span>
+        </div>
+        <div class="pc-name">MAHAYOJANA PORTAL</div>
+        <div class="pc-desc">Maharashtra government information hub: 25+ certificates, 40+ welfare schemes, 15+ farmer yojanas, 20+ official portals, helplines. Bilingual — English & Marathi.</div>
+        <div class="pc-foot">
+          <span class="pc-tech">HTML · CSS · JS · Bilingual</span>
+          <a href="https://swapnil1620.github.io/Maha-e-seva/" target="_blank" class="pc-link">Visit ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FoodFusion -->
+    <div class="pc pc-third reveal rd1">
+      <div class="pc-vis pv-food">
+        <div class="pc-vis-icon">🍽️</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">
+          <span class="pc-tag tag-flutter">Flutter</span>
+          <span class="pc-tag tag-python">Python</span>
+        </div>
+        <div class="pc-name">FOODFUSION COMPARE</div>
+        <div class="pc-desc">Cross-platform food price comparison app. Flutter frontend + FastAPI backend. Compare food delivery prices across platforms in real time.</div>
+        <div class="pc-foot">
+          <span class="pc-tech">Flutter · FastAPI · Python</span>
+          <a href="https://github.com/swapnil1620/foodfusion-compare" target="_blank" class="pc-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smart Living -->
+    <div class="pc pc-third reveal rd2">
+      <div class="pc-vis pv-smart">
+        <div class="pc-vis-icon">💡</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">
+          <span class="pc-tag tag-web">Landing Page</span>
+        </div>
+        <div class="pc-name">SMART LIVING</div>
+        <div class="pc-desc">Modern, conversion-focused landing page for a smart home products brand. Clean layout with product highlights and CTA sections.</div>
+        <div class="pc-foot">
+          <span class="pc-tech">HTML · CSS · JS</span>
+          <a href="https://github.com/swapnil1620/smart-living-landing-page" target="_blank" class="pc-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hotel Demo -->
+    <div class="pc pc-third reveal rd3">
+      <div class="pc-vis pv-hotel">
+        <div class="pc-vis-icon">🏨</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">
+          <span class="pc-tag tag-web">Hospitality</span>
+        </div>
+        <div class="pc-name">HOTEL DEMO</div>
+        <div class="pc-desc">Elegant hotel website demo with booking interface, room showcase & contact — built for hospitality client demos.</div>
+        <div class="pc-foot">
+          <span class="pc-tech">HTML · CSS · JS</span>
+          <a href="https://github.com/swapnil1620/Hotel-Demo" target="_blank" class="pc-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Royal Mens -->
+    <div class="pc pc-wide reveal rd1">
+      <div class="pc-vis pv-royal">
+        <div class="pc-vis-icon">👔</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">
+          <span class="pc-tag tag-live">Live</span>
+          <span class="pc-tag tag-web">Retail</span>
+        </div>
+        <div class="pc-name">ROYAL MEN'S & KIDS WEAR</div>
+        <div class="pc-desc">Full business website for Royal Men's And Kids Wear clothing store, Bakori Road. Product showcase, store details, and customer contact for local retail brand.</div>
+        <div class="pc-foot">
+          <span class="pc-tech">HTML · CSS · JS · GitHub Pages</span>
+          <a href="https://github.com/swapnil1620/Royal-Mens" target="_blank" class="pc-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Men's Avenue -->
+    <div class="pc pc-half reveal rd2">
+      <div class="pc-vis pv-mens">
+        <div class="pc-vis-icon">🛍️</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">
+          <span class="pc-tag tag-live">Live</span>
+          <span class="pc-tag tag-web">Fashion Retail</span>
+        </div>
+        <div class="pc-name">MEN'S AVENUE WAGHOLI</div>
+        <div class="pc-desc">Local fashion retail website for Men's Avenue, Wagholi. Catalogue, store info, and customer engagement for the neighbourhood clothing brand.</div>
+        <div class="pc-foot">
+          <span class="pc-tech">HTML · CSS · JS</span>
+          <a href="https://github.com/swapnil1620/Men-s-Avenue-wagholi" target="_blank" class="pc-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ APP SPOTLIGHT ═══════════════════════════════ -->
+<section id="app-section">
+  <div class="eyebrow reveal">Google Play Store</div>
+  <h2 class="sec-title reveal">PUBLISHED<br><span class="a">ANDROID APP</span></h2>
+
+  <div class="app-wrap">
+    <div class="phones reveal">
+      <div class="phone big">
+        <div class="phone-inner">
+          <div class="phone-screen">
+            <div class="p-icon">🏛️</div>
+            <div class="p-appname">Maha-e-seva</div>
+            <div class="p-sub">Gov. Documents · Maharashtra</div>
+            <div class="p-dots">
+              <div class="p-dot on"></div>
+              <div class="p-dot"></div>
+              <div class="p-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone sm">
+        <div class="phone-inner">
+          <div class="phone-screen">
+            <div class="p-icon">🌾</div>
+            <div class="p-appname">MahaYojana</div>
+            <div class="p-sub">Farmer Schemes · Welfare</div>
+            <div class="p-dots">
+              <div class="p-dot on"></div>
+              <div class="p-dot on"></div>
+              <div class="p-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-info reveal rd2">
+      <div class="eyebrow">Developer: Swapnil Vijay Pandit</div>
+      <h3 class="sec-title">MAHA-E-SEVA</h3>
+      <p>
+        A comprehensive guide for all government documents and services in Maharashtra. Helps Indian citizens access information on Aadhaar, PAN Card, Mahasul Vibhag, Election Department, Agriculture, EPFO, Passport — all without visiting a government office.
+      </p>
+      <p>
+        <strong style="color:var(--text)">Package ID:</strong> <code style="color:var(--accent);font-size:.85rem">com.swap.mahaol1</code><br>
+        Data sources include: Aaple Sarkar Portal, Vikaspedia, EPFO India, NSDL Online Services, MahaOnline, Passport India Portal.
+      </p>
+
+      <div class="app-metrics">
+        <div class="am"><div class="n">10<span class="a">K</span></div><div class="l">Downloads</div></div>
+        <div class="am"><div class="n">4.3<span class="a">★</span></div><div class="l">Rating</div></div>
+        <div class="am"><div class="n">45<span class="a">+</span></div><div class="l">Reviews</div></div>
+        <div class="am"><div class="n">3<span class="a">+</span></div><div class="l">Rated</div></div>
+      </div>
+
+      <div class="app-pills">
+        <a href="https://play.google.com/store/apps/details?id=com.swap.mahaol1" target="_blank" class="pill a">▶ Google Play Store</a>
+        <span class="pill">📱 Android</span>
+        <span class="pill">🆓 Free</span>
+        <span class="pill">🔒 No Data Collected</span>
+        <span class="pill">📅 Updated Nov 2023</span>
+      </div>
+
+      <div style="margin-top:1.5rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)">
+        <div style="font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">User Review Highlights</div>
+        <div style="font-size:.85rem;color:var(--text);font-style:italic;margin-bottom:.4rem">"Very nice app, ease in use" — Nitin Wagh ⭐⭐⭐⭐⭐</div>
+        <div style="font-size:.85rem;color:var(--text);font-style:italic;margin-bottom:.4rem">"Very important and easy app 👌👍" — Ashish Borde ⭐⭐⭐⭐⭐</div>
+        <div style="font-size:.85rem;color:var(--text);font-style:italic">"Nice App. Useful for every one. Jay Maharashtra" — Aishwarya Pandit ⭐⭐⭐⭐⭐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ VENTURES ═══════════════════════════════ -->
+<section id="ventures">
+  <div class="eyebrow reveal">Beyond Code</div>
+  <h2 class="sec-title reveal">VENTURES &amp;<br><span class="a">PLATFORMS</span></h2>
+
+  <div class="vgrid">
+    <div class="vc reveal rd1">
+      <div class="vc-icon">☕</div>
+      <div class="vc-role">Founder & MD / CEO</div>
+      <div class="vc-name">CHAVDAR CHAHA</div>
+      <div class="vc-desc">Premium Amruttulya tea premix brand from Pune. 4 variants — Masala, Cardamom, Jaggery Cardamom & Jaggery Basundi. Available on Amazon.in & Meesho. FSSAI certified. Manufactured by AMPIROOT FOODS PVT LTD.</div>
+    </div>
+    <div class="vc reveal rd2">
+      <div class="vc-icon">🏛️</div>
+      <div class="vc-role">Creator & Developer</div>
+      <div class="vc-name">MAHAYOJANA PORTAL</div>
+      <div class="vc-desc">Maharashtra civic information platform — schemes, certificates, farmer benefits, official portals. English + Marathi. Free for all citizens. Companion Android app with 10K+ downloads on Play Store.</div>
+    </div>
+    <div class="vc reveal rd3">
+      <div class="vc-icon">📱</div>
+      <div class="vc-role">Android Developer</div>
+      <div class="vc-name">MAHA-E-SEVA APP</div>
+      <div class="vc-desc">Published Android app on Google Play Store. Helps Maharashtra citizens access Aadhaar, PAN, Agriculture, EPFO, Passport info without visiting offices. 10K+ downloads, 4.3★ rating.</div>
+    </div>
+    <div class="vc reveal rd1">
+      <div class="vc-icon">🛒</div>
+      <div class="vc-role">Content Creator</div>
+      <div class="vc-name">TECH GADGETS INDIA</div>
+      <div class="vc-desc">Pinterest & Quora content platform — best laptops, mobiles, smart watches and home appliances in India. Amazon affiliate marketing channel targeting Indian tech buyers.</div>
+    </div>
+    <div class="vc reveal rd2">
+      <div class="vc-icon">✍️</div>
+      <div class="vc-role">Knowledge Creator</div>
+      <div class="vc-name">QUORA SPACE</div>
+      <div class="vc-desc">Swapnil Pandit's Space on Quora — covering tech reviews, government schemes, and entrepreneurship insights for Indian readers. Building toward the Quora Partner Program.</div>
+    </div>
+    <div class="vc reveal rd3">
+      <div class="vc-icon">💼</div>
+      <div class="vc-role">Freelance Developer</div>
+      <div class="vc-name">WEB & APP SERVICES</div>
+      <div class="vc-desc">Building websites & Android apps for local businesses in Pune — retail stores, hotels, food brands, service providers. HTML/CSS/JS static sites + WebView Android apps. Fast & affordable.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ TIMELINE ═══════════════════════════════ -->
+<section id="timeline">
+  <div class="eyebrow reveal">My Journey</div>
+  <h2 class="sec-title reveal">BUILDING<br><span class="a">OVER THE YEARS</span></h2>
+
+  <div class="tl-wrap">
+    <div class="tl-item reveal">
+      <div class="tl-year">2020</div>
+      <div class="tl-title">LAUNCHED MAHA-E-SEVA ON PLAY STORE</div>
+      <div class="tl-desc">Published first Android app on Google Play under developer account "Swapnil Vijay Pandit". Maha-e-seva helps Maharashtra citizens access government document info. Reached 10,000+ downloads with 4.3★ from real citizens across Maharashtra — verified reviews praising ease of use.</div>
+    </div>
+    <div class="tl-item reveal rd1">
+      <div class="tl-year">2021 – 2022</div>
+      <div class="tl-title">STARTED WEB DEVELOPMENT PRACTICE</div>
+      <div class="tl-desc">Built and deployed websites for local Pune businesses: Royal Men's & Kids Wear (Bakori Road), Men's Avenue Wagholi, Hotel Demo, Smart Living Landing Page. Hosted all on GitHub Pages under swapnil1620 — free, fast, reliable.</div>
+    </div>
+    <div class="tl-item reveal rd2">
+      <div class="tl-year">2023</div>
+      <div class="tl-title">FOODFUSION COMPARE + MAHAYOJANA PORTAL</div>
+      <div class="tl-desc">Built FoodFusion Compare — cross-platform food price comparison app using Flutter frontend and FastAPI Python backend. Simultaneously launched the MahaYojana web portal expanding Maha-e-seva's content into a comprehensive bilingual (English + Marathi) government info hub covering 40+ schemes, 25+ certificates, and 15+ farmer yojanas.</div>
+    </div>
+    <div class="tl-item reveal rd3">
+      <div class="tl-year">2025</div>
+      <div class="tl-title">FOUNDED CHAVDAR CHAHA TEA BRAND</div>
+      <div class="tl-desc">Launched Chavdar Chaha — a premium Amruttulya Masala Tea Premix brand. Built the complete e-commerce website from scratch. Listed on Amazon India (ASIN: B0GSRBX8B3) and Meesho. FSSAI certified (Lic: 21526035022884). Manufactured through AMPIROOT FOODS PVT LTD. Active on Instagram (@chavdar_chaha_tea_premix) & YouTube (@ChavdarChaha).</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2026 — NOW</div>
+      <div class="tl-title">EXPANDING DIGITAL PRESENCE & CONTENT</div>
+      <div class="tl-desc">Growing Tech Gadgets India Pinterest channel and Quora Space for Amazon affiliate income. Building toward ₹1L+/month digital income. Planning next Play Store app update, new web projects for Pune clients, and scaling Chavdar Chaha across more e-commerce platforms.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+<section id="contact">
+  <div class="eyebrow reveal">Let's Connect</div>
+
+  <div class="contact-wrap">
+    <div class="reveal">
+      <div class="contact-big">GOT A<br>PROJECT?<br><span class="a">LET'S<br>TALK.</span></div>
+      <p class="contact-sub">Available for Android app development, web projects, and digital strategy. Based in Pune — open to remote work across India. Fast turnaround, honest pricing.</p>
+      <a href="https://wa.me/918080586528" target="_blank" class="wa-btn">💬 WhatsApp Me Now</a>
+    </div>
+
+    <div class="reveal rd2">
+      <div class="contact-links">
+        <a href="mailto:erswapnil16@gmail.com" class="cl">
+          <span class="cl-l"><span class="cl-icon">✉</span> erswapnil16@gmail.com</span>
+          <span class="cl-arr">→</span>
+        </a>
+        <a href="mailto:appdeveloperswapnil16@gmail.com" class="cl">
+          <span class="cl-l"><span class="cl-icon">💼</span> appdeveloperswapnil16@gmail.com</span>
+          <span class="cl-arr">→</span>
+        </a>
+        <a href="https://wa.me/918080586528" target="_blank" class="cl">
+          <span class="cl-l"><span class="cl-icon">💬</span> WhatsApp: +91 80805 86528</span>
+          <span class="cl-arr">→</span>
+        </a>
+        <a href="https://github.com/swapnil1620" target="_blank" class="cl">
+          <span class="cl-l"><span class="cl-icon">⚙</span> github.com/swapnil1620</span>
+          <span class="cl-arr">→</span>
+        </a>
+        <a href="https://play.google.com/store/apps/developer?id=Swapnil+Vijay+Pandit" target="_blank" class="cl">
+          <span class="cl-l"><span class="cl-icon">▶</span> Google Play Store</span>
+          <span class="cl-arr">→</span>
+        </a>
+        <a href="https://in.pinterest.com/erswapnil16/" target="_blank" class="cl">
+          <span class="cl-l"><span class="cl-icon">📌</span> Pinterest: erswapnil16</span>
+          <span class="cl-arr">→</span>
+        </a>
+        <a href="https://swapnilpanditsspace.quora.com/" target="_blank" class="cl">
+          <span class="cl-l"><span class="cl-icon">Q</span> Quora Space</span>
+          <span class="cl-arr">→</span>
+        </a>
+        <a href="https://www.instagram.com/chavdar_chaha_tea_premix" target="_blank" class="cl">
+          <span class="cl-l"><span class="cl-icon">📸</span> @chavdar_chaha_tea_premix</span>
+          <span class="cl-arr">→</span>
+        </a>
+      </div>
+
+      <div class="contact-info">
+        <div class="ci">
+          <div class="ci-label">Office Address</div>
+          <div class="ci-val">Gat No 559, Flat No 301/302, Jayraj Residency<br>Royal Park, Near Kaleshwar Krupa Building<br>Wagholi, Pune — 412207, Maharashtra, India</div>
+        </div>
+        <div class="ci">
+          <div class="ci-label">Chavdar Chaha — Manufacturing Address</div>
+          <div class="ci-val">AMPIROOT FOODS PVT LTD, Gat No. 62<br>Maraubboarea, Dhanore Neer, Randi, Khed<br>Pune Rural, Maharashtra — 421105</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+  <p class="fc">© 2026 Swapnil Vijay Pandit · Pune, MH · Made with <span>♥</span> &amp; ☕</p>
+  <div class="flinks">
+    <a href="https://github.com/swapnil1620" target="_blank">GitHub</a>
+    <a href="https://play.google.com/store/apps/developer?id=Swapnil+Vijay+Pandit" target="_blank">Play Store</a>
+    <a href="https://swapnil1620.github.io/chavdar-chaha/" target="_blank">Chavdar Chaha</a>
+    <a href="https://swapnil1620.github.io/Maha-e-seva/" target="_blank">MahaYojana</a>
+    <a href="https://in.pinterest.com/erswapnil16/" target="_blank">Pinterest</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════ JS ═══════════════════════════════ -->
+<script>
+/* Cursor */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function anim(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(anim)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* Nav solid on scroll */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('solid',window.scrollY>60);
+});
+
+/* Scroll reveal */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* Parallax glow blobs */
+window.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*20;
+  const y=(e.clientY/window.innerHeight-.5)*20;
+  document.querySelectorAll('.hero-glow,.hero-glow2').forEach((g,i)=>{
+    g.style.transform=`translate(${x*(i?.6:1)}px,${y*(i?.6:1)}px)`;
+  });
+});
+</script>
+</body>
+</html>
